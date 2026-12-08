@@ -398,7 +398,7 @@ function Index() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-12 text-center">
             <p className="font-body text-sm font-semibold uppercase tracking-widest text-gold">
-              In Conversation with Cixin Liu
+              Literary Comparison with The Three-Body Problem
             </p>
             <h2 className="mt-3 font-heading text-3xl text-cream lg:text-5xl">
               A lineage of uncompromising science fiction
@@ -491,7 +491,7 @@ function Index() {
               The Science
             </a>
             <a href="#parallels" className="transition-colors hover:text-gold">
-              Cixin Liu
+              Literary Comparison
             </a>
             <Link to="/hard-sci-fi-ranking" className="transition-colors hover:text-gold">
               Rankings
