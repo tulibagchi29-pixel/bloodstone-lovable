@@ -11,6 +11,7 @@ import { useEffect, lazy, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { siteImageUrl, siteOrigin } from "../lib/page-seo";
 
 function NotFoundComponent() {
   return (
@@ -81,15 +82,33 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@shamitbagchi" },
     ],
-    scripts: [{
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://bloodstone.lovable.app/#publisher",
-        name: "Notion Press",
-      }),
-    }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": `${siteOrigin}/#website`,
+              url: `${siteOrigin}/`,
+              name: "Bloodstone",
+              description: "The official website for Bloodstone: A Novel by Shamit Bagchi.",
+              inLanguage: "en",
+              publisher: { "@id": `${siteOrigin}/#organization` },
+            },
+            {
+              "@type": "Organization",
+              "@id": `${siteOrigin}/#organization`,
+              name: "Bloodstone",
+              url: `${siteOrigin}/`,
+              logo: { "@type": "ImageObject", url: siteImageUrl },
+              sameAs: ["https://www.instagram.com/shamitbagchi/"],
+            },
+          ],
+        }),
+      },
+    ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

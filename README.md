@@ -20,7 +20,7 @@ One-line pitch: If The Three-Body Problem proved that hard science and national 
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://bloodstone.lovable.app
+**Live app**: https://bloodstone.shamitbagchi.com
 
 ## Build with Lovable
 

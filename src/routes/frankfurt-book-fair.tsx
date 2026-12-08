@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Check, Copy, Instagram } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { pageSeo } from "@/lib/page-seo";
+import { pageSeo, siteOrigin } from "@/lib/page-seo";
 import { PageFallback } from "@/components/page-fallback";
 
 
@@ -44,7 +44,7 @@ const photographs = [
   { image: shelfDisplay, title: "Bloodstone on the world’s bookshelf", caption: "Seeing Bloodstone on the shelves at Frankfurt made the milestone tangible: a story rooted in Assam, finding its place in an international literary setting.", alt: "Bloodstone displayed on a bookshelf at Frankfurt Book Fair" },
 ];
 
-const SHARE_URL = "https://bloodstone.lovable.app/frankfurt-book-fair";
+const SHARE_URL = `${siteOrigin}/frankfurt-book-fair`;
 const SHARE_TEXT = "Bloodstone at Frankfurt Book Fair 2026 — photos and reflections from Shamit Bagchi’s launch of Bloodstone: A Novel.";
 const assetUrl = (url: string) => new URL(url, "https://bloodstone.lovable.app").href;
 

@@ -14,7 +14,7 @@ export const book: BookMetadata = {
   genre: "Math-based Hard Sci-Fi / Dark Mythic Thriller",
   paperbackLink: "https://www.amazon.in/dp/B0HG1MG8V4",
   hardboundLink: "https://amzn.in/d/07waOeNl",
-  landingPage: "https://bloodstone.lovable.app/",
+  landingPage: "https://bloodstone.shamitbagchi.com/",
   notionPress: "https://direct.notionpress.com/in/read/bloodstone",
 };
 

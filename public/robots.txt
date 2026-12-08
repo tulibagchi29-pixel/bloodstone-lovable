@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://bloodstone.lovable.app/sitemap.xml
+Sitemap: https://bloodstone.shamitbagchi.com/sitemap.xml

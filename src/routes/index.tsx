@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
-import { pageSeo } from "@/lib/page-seo";
+import { pageSeo, siteImageUrl, siteOrigin } from "@/lib/page-seo";
 import { PageFallback } from "@/components/page-fallback";
 import {
   DropdownMenu,
@@ -46,7 +46,10 @@ export const Route = createFileRoute("/")({
           "@type": "Book",
           name: "Bloodstone: A Novel",
           alternateName: "Bloodstone",
-          url: "https://bloodstone.lovable.app/",
+          "@id": `${siteOrigin}/#book`,
+          url: `${siteOrigin}/`,
+          image: siteImageUrl,
+          datePublished: "2026-08-31",
           description:
             "A hard science-fiction novel in which real number theory, geomagnetism, synchronization, and theories of consciousness become the machinery of a story rooted in Kamakhya and 7th-century Assam. Nearly 50 original illustrations by Charbak Dipta make its hidden architecture visible.",
           genre: ["Hard Science Fiction", "Fiction", "Thriller"],
@@ -58,7 +61,11 @@ export const Route = createFileRoute("/")({
           },
           illustrator: { "@type": "Person", name: "Charbak Dipta" },
           publisher: { "@type": "Organization", name: "Notion Press" },
-          mainEntityOfPage: "https://bloodstone.lovable.app/",
+          mainEntityOfPage: `${siteOrigin}/#webpage`,
+          sameAs: [
+            "https://www.amazon.in/dp/B0HG1MG8V4",
+            "https://direct.notionpress.com/in/read/bloodstone",
+          ],
           offers: [
             {
               "@type": "Offer",
