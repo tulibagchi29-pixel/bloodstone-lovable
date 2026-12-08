@@ -8,16 +8,25 @@ export const Route = createFileRoute("/press-coverage")({
     const seo = pageSeo(
       "/press-coverage",
       "Bloodstone in the Press — Shamit Bagchi",
-      "Press coverage of Bloodstone: A Novel — national outlets including The Tribune, The Wire and PTI covered the novel’s appearance at Frankfurt Book Fair 2026.",
+      "Press coverage of Bloodstone: A Novel by Shamit Bagchi — The Tribune, The Wire and PTI covered the novel’s appearance at Frankfurt Book Fair 2026, with TEDx Magazine and MSN Weekly profiling the author.",
     );
     return {
       ...seo,
       meta: [
         ...seo.meta,
         { title: "Bloodstone in the Press — Shamit Bagchi" },
-        { name: "description", content: "Press coverage of Bloodstone: A Novel by Shamit Bagchi — The Tribune, The Wire and PTI covered the novel’s appearance at Frankfurt Book Fair 2026." },
+        { name: "author", content: "Shamit Bagchi" },
+        {
+          name: "description",
+          content:
+            "Press coverage of Bloodstone: A Novel by Shamit Bagchi — The Tribune, The Wire and PTI covered the novel’s appearance at Frankfurt Book Fair 2026, with TEDx Magazine and MSN Weekly profiling the author.",
+        },
         { property: "og:title", content: "Bloodstone in the Press" },
-        { property: "og:description", content: "From ancient Indian wisdom to quantum mysteries: national media coverage of Bloodstone at Frankfurt Book Fair 2026." },
+        {
+          property: "og:description",
+          content:
+            "From ancient Indian wisdom to quantum mysteries: media coverage of Bloodstone at Frankfurt Book Fair 2026 and beyond.",
+        },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
@@ -54,6 +63,24 @@ const outlets = [
     href: "https://www.ptinews.com/press-release/from-ancient-indian-wisdom-to-quantum-mysteries-hubhawks-presents-shamit-bagchis-bloodstone-at-frankfurt-2026/4174252",
     linkLabel: "Read on PTI",
   },
+  {
+    name: "TEDx Magazine",
+    section: "Author profile",
+    date: "4 December 2026",
+    description:
+      "The global ideas publication profiled the author’s path from artificial intelligence, machine learning and data science to fiction — tracing how his reading in Tantra, Vedanta and the nature of human consciousness found its way into Bloodstone: A Novel.",
+    href: "https://tedxmagazine.com/this-germany-based-indian-ai-strategist-examines-ancient-indian-tantra-and-human-consciousness-through-fiction/",
+    linkLabel: "Read on TEDx Magazine",
+  },
+  {
+    name: "MSN Weekly",
+    section: "Author profile",
+    date: "4 December 2026",
+    description:
+      "The weekly magazine examined how two subjects unlikely to share a novel — the Tantric traditions of Assam’s Kamakhya temple and the mathematical theories associated with Srinivasa Ramanujan — both found a place in Bloodstone, a hard science fiction story set in seventh-century Kamarupa and modern-day India and Germany.",
+    href: "https://msnweekly.com/author-shamit-bagchis-bloodstone-connects-kamakhya-temples-tantric-traditions-with-modern-science/",
+    linkLabel: "Read on MSN Weekly",
+  },
 ];
 
 function PressCoveragePage() {
@@ -86,13 +113,14 @@ function PressCoveragePage() {
               Bloodstone in the news
             </h1>
             <p className="mt-4 font-body text-sm uppercase tracking-wide text-muted-foreground">
-              Frankfurt Book Fair 2026 · October 2026
+              Frankfurt Book Fair 2026 · October–December 2026
             </p>
             <p className="mt-6 max-w-2xl font-body text-base leading-relaxed text-muted-foreground lg:text-lg">
-              When Bloodstone: A Novel appeared at the Frankfurt Book Fair 2026, national media
-              took notice. Leading Indian outlets covered the novel’s arrival on one of the
-              world’s biggest literary stages — a story where ancient Indian wisdom meets
-              quantum mysteries, told through real mathematics and the history of Assam.
+              When Bloodstone: A Novel appeared at the Frankfurt Book Fair 2026, national media took
+              notice. Leading Indian outlets covered the novel’s arrival on one of the world’s
+              biggest literary stages — a story where ancient Indian wisdom meets quantum mysteries,
+              told through real mathematics and the history of Assam. The coverage has since widened
+              to author profiles in international publications, looking at the mind behind the book.
             </p>
           </header>
 
@@ -105,14 +133,14 @@ function PressCoveragePage() {
                 “From ancient Indian wisdom to quantum mysteries.”
               </p>
               <footer className="mt-4 font-body text-sm text-muted-foreground">
-                The theme that ran through the coverage — a hard sci-fi novel from an Indian
-                voice, presented to an international audience at Frankfurt.
+                The theme that ran through the coverage — a hard sci-fi novel from an Indian voice,
+                presented to an international audience at Frankfurt.
               </footer>
             </blockquote>
             <p className="mt-6 max-w-2xl font-body text-sm leading-relaxed text-muted-foreground lg:text-base">
               The coverage introduced Bloodstone as a story that blends mythology, history and
-              rigorous science — with the author present in person at the fair to bring the
-              book’s ideas into the wider publishing conversation.
+              rigorous science — with the author present in person at the fair to bring the book’s
+              ideas into the wider publishing conversation.
             </p>
           </section>
 
@@ -131,9 +159,7 @@ function PressCoveragePage() {
                     <span className="rounded-full border border-gold/30 px-3 py-0.5 font-body text-xs text-muted-foreground">
                       {outlet.section}
                     </span>
-                    <span className="font-body text-xs text-muted-foreground">
-                      {outlet.date}
-                    </span>
+                    <span className="font-body text-xs text-muted-foreground">{outlet.date}</span>
                   </div>
                   <p className="mt-3 font-body text-sm leading-relaxed text-muted-foreground lg:text-base">
                     {outlet.description}
@@ -182,10 +208,11 @@ function PressCoveragePage() {
 
       <PageFallback title="Bloodstone in the Press — summary">
         <p>
-          National media covered Bloodstone: A Novel by Shamit Bagchi at the Frankfurt Book
-          Fair 2026. The Tribune (Business), The Wire and the Press Trust of India reported on
-          the novel’s appearance at the fair on 17 October 2026, describing a story where
-          ancient Indian wisdom meets quantum mysteries.
+          National media covered Bloodstone: A Novel by Shamit Bagchi at the Frankfurt Book Fair
+          2026. The Tribune (Business), The Wire and the Press Trust of India reported on the
+          novel’s appearance at the fair on 17 October 2026, describing a story where ancient Indian
+          wisdom meets quantum mysteries. TEDx Magazine and MSN Weekly followed with author profiles
+          on 4 December 2026, exploring the ideas, traditions and mathematics behind the novel.
         </p>
         <ul>
           {outlets.map((outlet) => (
