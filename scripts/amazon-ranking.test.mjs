@@ -51,6 +51,20 @@ test("extracts Bloodstone's position from the bestseller category page", () => {
   );
 });
 
+test("extracts Bloodstone's rank from the second bestseller page", () => {
+  deepStrictEqual(
+    extractBookRanking(`
+      Amazon Best Sellers
+      Best Sellers in Hard Science Fiction
+      #70 The Plaque
+      #71 Bloodstone: A Novel
+      Shamit Bagchi
+      #72 For We Are Many
+    `),
+    { status: "ranked", rank: 71 },
+  );
+});
+
 test("records when Bloodstone is absent from the loaded bestseller category", () => {
   deepStrictEqual(
     extractBookRanking(`

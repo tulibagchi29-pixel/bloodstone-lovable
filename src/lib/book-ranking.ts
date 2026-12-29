@@ -15,9 +15,9 @@ export const latestBookRanking: {
   sourceUrl: string;
 } = {
   status: "ranked",
-  rank: 128,
-  date: "13 December 2026",
-  observedAt: "2026-12-13T10:35:55.018Z",
+  rank: 71,
+  date: "29 December 2026",
+  observedAt: "2026-12-29T11:05:08.513Z",
   category: "Hard Science Fiction Bestsellers",
   market: "Amazon India",
   sourceUrl: "https://www.amazon.in/gp/bestsellers/books/202413285031/ref=pd_zg_hrsr_books",

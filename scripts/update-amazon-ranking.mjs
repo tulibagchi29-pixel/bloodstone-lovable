@@ -2,9 +2,12 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 
-export const PRODUCT_URL = "https://www.amazon.in/dp/B0HG1MG8V4";
 export const CATEGORY_URL =
   "https://www.amazon.in/gp/bestsellers/books/202413285031/ref=pd_zg_hrsr_books";
+export const CATEGORY_PAGE_URLS = [
+  CATEGORY_URL,
+  "https://www.amazon.in/gp/bestsellers/books/202413285031/ref=zg_bs_pg_2_books?ie=UTF8&pg=2",
+];
 export const RANKING_FILE_URL = new URL("../src/lib/book-ranking.ts", import.meta.url);
 
 export function extractBookRanking(text) {
@@ -105,7 +108,7 @@ export const latestBookRanking: {
 } = ${JSON.stringify(ranking, null, 2)};\n`;
 }
 
-async function readAmazonPage(url) {
+async function readAmazonPages(urls) {
   const browser = await chromium.launch({ headless: true });
 
   try {
@@ -114,30 +117,49 @@ async function readAmazonPage(url) {
       timezoneId: "Asia/Kolkata",
       viewport: { width: 1440, height: 1000 },
     });
-    const page = await context.newPage();
-    const response = await page.goto(url, {
-      waitUntil: "domcontentloaded",
-      timeout: 45_000,
-    });
+    const pageTexts = [];
 
-    if (!response?.ok()) {
-      throw new Error(`Amazon returned HTTP ${response?.status() ?? "unknown"}.`);
+    for (const url of urls) {
+      const page = await context.newPage();
+      const response = await page.goto(url, {
+        waitUntil: "domcontentloaded",
+        timeout: 45_000,
+      });
+
+      if (!response?.ok()) {
+        throw new Error(`Amazon returned HTTP ${response?.status() ?? "unknown"}.`);
+      }
+
+      await page.waitForTimeout(2_500);
+      await page
+        .locator("body")
+        .evaluate((body) => window.scrollTo({ top: body.scrollHeight, behavior: "instant" }));
+      await page.waitForTimeout(1_000);
+      pageTexts.push(await page.locator("body").innerText());
+      await page.close();
     }
 
-    await page.waitForTimeout(2_500);
-    await page
-      .locator("body")
-      .evaluate((body) => window.scrollTo({ top: body.scrollHeight, behavior: "instant" }));
-    await page.waitForTimeout(1_000);
-
-    return await page.locator("body").innerText();
+    return pageTexts;
   } finally {
     await browser.close();
   }
 }
 
 async function main() {
-  const observation = extractBookRanking(await readAmazonPage(PRODUCT_URL));
+  const observations = (await readAmazonPages(CATEGORY_PAGE_URLS)).map(extractBookRanking);
+  const rankedObservations = observations.filter((observation) => observation.status === "ranked");
+
+  if (rankedObservations.length > 1) {
+    const ranks = new Set(rankedObservations.map((observation) => observation.rank));
+
+    if (ranks.size > 1) {
+      throw new Error(
+        `Amazon returned conflicting Bloodstone ranks across category pages: ${[...ranks].join(", ")}.`,
+      );
+    }
+  }
+
+  const observation = rankedObservations[0] ?? { status: "not_listed", rank: null };
   const path = fileURLToPath(RANKING_FILE_URL);
   const nextModule = createRankingModule(observation);
   const currentModule = await readFile(path, "utf8");
