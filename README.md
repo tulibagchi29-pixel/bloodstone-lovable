@@ -1,6 +1,6 @@
 # Bloodstone: A Novel
 
-New landing page for my new book Bloodstone: 
+New landing page for my new book Bloodstone:
 
 “India’s answer to The Three-Body Problem”
 
@@ -40,3 +40,12 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Automated Amazon ranking
+
+The `Update Amazon ranking` GitHub Actions workflow runs at 9:00, 15:00, and 21:00 India Standard
+Time. It uses a headless browser to read Bloodstone's product ranking for the Hard Science Fiction
+category and commits the observation to `src/lib/book-ranking.ts`, which supplies the live status
+section on `/hard-sci-fi-ranking`.
+
+The workflow deliberately stops on CAPTCHA or malformed pages instead of overwriting a known value.
