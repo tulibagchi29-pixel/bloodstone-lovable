@@ -17,7 +17,7 @@ export const latestBookRanking: {
   "status": "not_listed",
   "rank": null,
   "date": "1 January 2027",
-  "observedAt": "2026-12-31T21:29:10.616Z",
+  "observedAt": "2027-01-01T11:32:59.259Z",
   "category": "Hard Science Fiction Bestsellers",
   "market": "Amazon India",
   "sourceUrl": "https://www.amazon.in/gp/bestsellers/books/202413285031/ref=pd_zg_hrsr_books"
